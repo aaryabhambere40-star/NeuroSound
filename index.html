@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSound | Brainwave Therapy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-panel">
+        <header>
+            <h1>NeuroSound</h1>
+            <div class="visualizer-container">
+                <canvas id="visualizer"></canvas>
+            </div>
+        </header>
+
+        <!-- Scientific Mood Selectors -->
+        <div class="mood-grid">
+            <button onclick="loadSession(1)" class="btn-mood">
+                <span class="wave-icon">🌊</span> Delta (Sleep)
+            </button>
+            <button onclick="loadSession(2)" class="btn-mood">
+                <span class="wave-icon">🔮</span> Theta (Create)
+            </button>
+            <button onclick="loadSession(3)" class="btn-mood">
+                <span class="wave-icon">⚡</span> Beta (Focus)
+            </button>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <main id="session-info" class="hidden">
+            <div class="science-badge">
+                <span id="hz-display">0 Hz</span> | <span id="wave-type">Wave</span>
+            </div>
+            
+            <h2 id="track-title">Select a Mode</h2>
+            <p id="science-desc" class="desc-text"></p>
+            
+            <div class="benefits-box">
+                <strong>Primary Benefit:</strong> <span id="benefit-text"></span>
+            </div>
+
+            <!-- Player & Timer -->
+            <div class="controls">
+                <audio id="audio-player" controls crossorigin="anonymous"></audio>
+                
+                <div class="timer-box">
+                    <input type="number" id="timer-input" placeholder="Min" min="1" max="120">
+                    <button onclick="startTimer()" class="btn-small">Set Sleep Timer</button>
+                </div>
+                <p id="timer-status"></p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
