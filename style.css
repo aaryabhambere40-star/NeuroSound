@@ -1,0 +1,74 @@
+:root {
+    --glass: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text: #ffffff;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+    overflow: hidden;
+}
+
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.visualizer-container {
+    height: 80px;
+    width: 100%;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+canvas { width: 100%; height: 100%; }
+
+.mood-grid { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+
+.btn-mood {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 15px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    flex: 1;
+}
+
+.btn-mood:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+.science-badge {
+    background: #ffd700;
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.desc-text { font-style: italic; opacity: 0.9; font-size: 0.95rem; }
+.benefits-box { margin: 15px 0; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px; }
+
+#audio-player { width: 100%; margin-top: 10px; filter: invert(1); }
+
+.timer-box { margin-top: 15px; display: flex; gap: 10px; justify-content: center; }
+input { padding: 8px; border-radius: 5px; border: none; width: 60px; text-align: center; }
+.btn-small { background: #ff4b2b; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+.hidden { display: none; }
