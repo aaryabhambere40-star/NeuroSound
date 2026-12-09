@@ -1,29 +1,71 @@
 let audioCtx, analyser, source, canvas, ctx;
 const player = document.getElementById('audio-player');
 
-// 1. Fetch Scientific & Audio Data
-async function loadSession(moodId) {
-    try {
-        const response = await fetch(`get_data.php?id=${moodId}`);
-        const data = await response.json();
-        
-        if(data.error) { alert(data.error); return; }
-
-        // Update UI
-        document.getElementById('session-info').classList.remove('hidden');
-        document.getElementById('hz-display').innerText = data.mood.frequency_range;
-        document.getElementById('wave-type').innerText = data.mood.brainwave_type;
-        document.getElementById('track-title').innerText = data.track.title;
-        document.getElementById('science-desc').innerText = data.mood.description;
-        document.getElementById('benefit-text').innerText = data.mood.benefit;
-
-        // Load Audio
-        player.src = data.track.file_path;
-        player.play().then(() => initVisualizer()).catch(e => console.log("Click to play"));
-
-    } catch (err) {
-        console.error("Error loading session:", err);
+// Built-in session data matched to index.html (1: Delta, 2: Theta, 3: Beta)
+const sessionData = {
+    1: {
+        mood: {
+            frequency_range: "0.5 - 4 Hz",
+            brainwave_type: "Delta Waves",
+            description: "The slowest brainwaves, dominant during deep, dreamless sleep.",
+            benefit: "Supports deep restorative sleep, healing, and stress recovery."
+        },
+        track: {
+            title: "Delta Deep Sleep",
+            file_path: "audio/delta.mp3"
+        }
+    },
+    2: {
+        mood: {
+            frequency_range: "4 - 8 Hz",
+            brainwave_type: "Theta Waves",
+            description: "Occurs during deep meditation, daydreaming, and REM sleep.",
+            benefit: "Enhances creativity, intuition, and deep relaxation."
+        },
+        track: {
+            title: "Theta Meditation Flow",
+            file_path: "audio/theta.mp3"
+        }
+    },
+    3: {
+        mood: {
+            frequency_range: "14 - 30 Hz",
+            brainwave_type: "Beta Waves",
+            description: "Associated with active thinking, focus, and high alertness.",
+            benefit: "Boosts concentration, problem-solving, and cognitive energy."
+        },
+        track: {
+            title: "Beta Focus Frequency",
+            file_path: "audio/beta.mp3"
+        }
     }
+};
+
+// 1. Load Scientific & Audio Data
+function loadSession(moodId) {
+    const data = sessionData[moodId];
+
+    if (!data) {
+        alert("Session data not found.");
+        return;
+    }
+
+    // Update UI
+    document.getElementById('session-info').classList.remove('hidden');
+    document.getElementById('hz-display').innerText = data.mood.frequency_range;
+    document.getElementById('wave-type').innerText = data.mood.brainwave_type;
+    document.getElementById('track-title').innerText = data.track.title;
+    document.getElementById('science-desc').innerText = data.mood.description;
+    document.getElementById('benefit-text').innerText = data.mood.benefit;
+
+    // Load & Play Audio
+    player.src = data.track.file_path;
+    player.play().then(() => {
+        initVisualizer();
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }).catch(e => console.log("Click play on the audio bar to start:", e));
 }
 
 // 2. Real-Time Visualizer
